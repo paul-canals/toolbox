@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_f_demo_hello_world",
+  "source_file": "source/sas/functions/f_demo_hello_world.sas",
+  "source_blob_sha": "8fdd96abe3d12f8fcd604d9fce17e9974f899abd",
+  "source_commit": "20b415eac1e54887a0b1890b05c075ba915cf311",
+  "notes": "PROC FCMP user-defined function f_demo_hello_world, taken verbatim from the repo's own function body; the surrounding proc fcmp/options cmplib/data _null_ caller is copied from the file's documented \code usage example (Example 1). Exercises PROC FCMP scalar character function definition + CMPLIB lookup."
+}
