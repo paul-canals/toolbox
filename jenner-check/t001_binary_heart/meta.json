@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_binary_heart",
+  "source_file": "custom/binary_heart (standalone version)/m_uc_binary_heart.sas",
+  "source_blob_sha": "1f7e2abe7f64ceac678e38a28c2ffa98753c6ce2",
+  "source_commit": "20b415eac1e54887a0b1890b05c075ba915cf311",
+  "notes": "Standalone macro m_uc_binary_heart generates a parametric-curve binary heart (Rick Wicklin's xkcd-99 formula) via DATA step + PROC SGPLOT; caller adapted verbatim from the repo's own test_m_uc_binary_heart.sas Example 2 (to=SAS, from=Paul). No external data needed -- fully self-contained with a fixed streaminit() seed."
+}

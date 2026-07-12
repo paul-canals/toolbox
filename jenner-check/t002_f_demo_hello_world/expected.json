@@ -1,0 +1,13 @@
+{
+  "_captured_at": "2026-07-12T03:40:00Z",
+  "_captured_run_id": "r_b0647079eae64ac38cc07deb0f7994e1",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: Function f_demo_hello_world stored to WORK.functs.demo.",
+    "rc=Hello-World!",
+    "rc2=Who are you?"
+  ],
+  "log_does_not_contain": ["ERROR:", "[JENNER-ERROR"],
+  "diagnostics": {"parse_warnings": [], "runtime_warnings": []}
+}
