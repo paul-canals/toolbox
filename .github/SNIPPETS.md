@@ -1,0 +1,24 @@
+# SAS snippets
+
+Every push to `master` generates `sasjs-macro-snippets.json` from the SAS
+files in this repository and publishes it as a uniquely tagged prerelease.
+The tag includes the source commit and workflow run identifiers; existing
+releases and assets are not replaced. The prereleases are not marked latest.
+Pull requests generate and validate snippets without publishing releases.
+The workflow needs GitHub Actions `contents: write` permission to publish.
+
+The workflow pins the published `@sasjs/cli` 10.5.3 for reproducibility.
+This version can include snippets for test or other non-macro files and does
+not have the newer snippet-generation improvements under development. Bump the
+pin only after a version containing those improvements has been published and
+verified against this repository.
+
+To generate locally, install Node.js and run from the repository root:
+
+```sh
+npx --yes @sasjs/cli@10.5.3 snippets --outDirectory snippets
+```
+
+The file is written to `snippets/sasjs-macro-snippets.json`. The local target
+in `sasjs/sasjsconfig.json` satisfies CLI configuration; generation is local
+and does not connect to a SAS server.

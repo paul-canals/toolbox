@@ -1,0 +1,12 @@
+{
+  "macroFolders": ["."],
+  "defaultTarget": "local",
+  "targets": [
+    {
+      "name": "local",
+      "serverType": "SASJS",
+      "serverUrl": "http://localhost:5000",
+      "appLoc": "/toolbox"
+    }
+  ]
+}
