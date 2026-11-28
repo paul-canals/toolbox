@@ -13,7 +13,8 @@ not have the newer snippet-generation improvements under development. Bump the
 pin only after a version containing those improvements has been published and
 verified against this repository.
 
-To generate locally, install Node.js and run from the repository root:
+To generate locally, install Node.js 24.15 or newer within the 24.x series
+(or Node.js 26+) and run from the repository root:
 
 ```sh
 npx --yes @sasjs/cli@10.5.3 snippets --outDirectory snippets
