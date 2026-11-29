@@ -19,14 +19,13 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '24'
-      # Update the pin after the improved snippet generator is published.
       - name: Lint SAS files
-        run: npx --yes @sasjs/cli@10.5.3 lint
+        run: npx --yes @sasjs/cli@10.6.0 lint
       - name: Generate snippets
         run: |
           mkdir -p sasjs
           node -e 'require("fs").writeFileSync("sasjs/sasjsconfig.json", JSON.stringify({macroFolders:["."],defaultTarget:"local",targets:[{name:"local",serverType:"SASJS",serverUrl:"http://localhost:5000",appLoc:"/toolbox"}]}))'
-          npx --yes @sasjs/cli@10.5.3 snippets --outDirectory snippets
+          npx --yes @sasjs/cli@10.6.0 snippets --outDirectory snippets
       - name: Validate output
         run: |
           node -e '
@@ -51,5 +50,5 @@ jobs:
           gh release create "$tag" snippets/sasjs-macro-snippets.json \
             --target "$COMMIT_SHA" \
             --title "SAS snippets for $COMMIT_SHA" \
-            --notes "Generated from commit $COMMIT_SHA using @sasjs/cli 10.5.3." \
+            --notes "Generated from commit $COMMIT_SHA using @sasjs/cli 10.6.0." \
             --prerelease --latest=false
