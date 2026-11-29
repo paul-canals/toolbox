@@ -1,0 +1,54 @@
+name: Generate SAS snippets
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master]
+
+permissions:
+  contents: read
+
+jobs:
+  snippets:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24'
+      - name: Lint SAS files
+        run: npx --yes @sasjs/cli@10.6.0 lint
+      - name: Generate snippets
+        run: |
+          mkdir -p sasjs
+          node -e 'require("fs").writeFileSync("sasjs/sasjsconfig.json", JSON.stringify({macroFolders:["."],defaultTarget:"local",targets:[{name:"local",serverType:"SASJS",serverUrl:"http://localhost:5000",appLoc:"/toolbox"}]}))'
+          npx --yes @sasjs/cli@10.6.0 snippets --outDirectory snippets
+      - name: Validate output
+        run: |
+          node -e '
+            const snippets = require("./snippets/sasjs-macro-snippets.json");
+            if (!snippets || Array.isArray(snippets) || typeof snippets !== "object" || !Object.keys(snippets).length) {
+              throw new Error("No snippets generated");
+            }
+            console.log(`Generated ${Object.keys(snippets).length} snippets`);
+          '
+      # Each run gets its own prerelease and tag; never replace existing assets
+      # or modify any existing release. Pull requests only generate and validate.
+      - name: Publish snippets prerelease
+        if: github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          COMMIT_SHA: ${{ github.sha }}
+          RUN_ID: ${{ github.run_id }}
+          RUN_ATTEMPT: ${{ github.run_attempt }}
+        run: |
+          tag="snippets-${COMMIT_SHA}-${RUN_ID}-${RUN_ATTEMPT}"
+          gh release create "$tag" snippets/sasjs-macro-snippets.json \
+            --target "$COMMIT_SHA" \
+            --title "SAS snippets for $COMMIT_SHA" \
+            --notes "Generated from commit $COMMIT_SHA using @sasjs/cli 10.6.0." \
+            --prerelease --latest=false
