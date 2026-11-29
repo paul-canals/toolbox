@@ -21,6 +21,8 @@ jobs:
           node-version: '24'
       # 10.5.3 is the published CLI; newer snippet improvements require a
       # subsequent CLI release and an explicit version bump here.
+      - name: Lint SAS files
+        run: npx --yes @sasjs/cli@10.5.3 lint
       - name: Generate snippets
         run: |
           mkdir -p sasjs

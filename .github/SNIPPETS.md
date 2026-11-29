@@ -4,7 +4,8 @@ Every push to `master` generates `sasjs-macro-snippets.json` from the SAS
 files in this repository and publishes it as a uniquely tagged prerelease.
 The tag includes the source commit and workflow run identifiers; existing
 releases and assets are not replaced. The prereleases are not marked latest.
-Pull requests generate and validate snippets without publishing releases.
+Pull requests lint the SAS files and generate and validate snippets without
+publishing releases. Lint uses the repository's `.sasjslint` configuration.
 The workflow needs GitHub Actions `contents: write` permission to publish.
 
 The workflow pins the published `@sasjs/cli` 10.5.3 for reproducibility.
