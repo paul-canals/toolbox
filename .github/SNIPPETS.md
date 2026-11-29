@@ -14,12 +14,16 @@ pin only after a version containing those improvements has been published and
 verified against this repository.
 
 To generate locally, install Node.js 24.15 or newer within the 24.x series
-(or Node.js 26+) and run from the repository root:
+(or Node.js 26+) and run from the repository root. The CLI currently requires a
+configuration file; this command creates one locally (do not overwrite an
+existing configuration):
 
 ```sh
+mkdir -p sasjs
+node -e 'require("fs").writeFileSync("sasjs/sasjsconfig.json", JSON.stringify({macroFolders:["."],defaultTarget:"local",targets:[{name:"local",serverType:"SASJS",serverUrl:"http://localhost:5000",appLoc:"/toolbox"}]}), {flag:"wx"})'
 npx --yes @sasjs/cli@10.5.3 snippets --outDirectory snippets
 ```
 
 The file is written to `snippets/sasjs-macro-snippets.json`. The local target
-in `sasjs/sasjsconfig.json` satisfies CLI configuration; generation is local
-and does not connect to a SAS server.
+satisfies CLI configuration; generation is local and does not connect to a
+SAS server.
